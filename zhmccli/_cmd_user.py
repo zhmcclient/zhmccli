@@ -157,7 +157,7 @@ def user_password(cmd_ctx, user):
 @optgroup.option('--password-rule', type=str, required=False,
                  help='The name of the password rule of the new user. '
                  'Only valid and required with authentication type "local".')
-@optgroup.option('--password', type=str, required=False,
+@optgroup.option('--new-password', type=str, required=False,
                  help='The logon password for the new user. '
                  'Only valid and required with authentication type "local".')
 @optgroup.option('--force-password-change', type=bool, required=False,
@@ -329,7 +329,7 @@ def user_create(cmd_ctx, **options):
 @optgroup.option('--password-rule', type=str, required=False,
                  help='The name of the new password rule of the user. '
                  'Only valid with authentication type "local".')
-@optgroup.option('--password', type=str, required=False,
+@optgroup.option('--new-password', type=str, required=False,
                  help='The new logon password for the user.')
 @optgroup.option('--force-password-change', type=bool, required=False,
                  help='The new force-password-change state of the user. '
@@ -722,6 +722,7 @@ def cmd_user_create(cmd_ctx, options):
     org_options = original_options(options)
 
     name_map = {
+        'new-password': 'password',
         'like': None,
         'password-rule': None,
         'ldap-server-definition': None,
@@ -905,6 +906,7 @@ def cmd_user_update(cmd_ctx, user_name, options):
     org_options = original_options(options)
 
     name_map = {
+        'new-password': 'password',
         'password-rule': None,
         'default-group': None,
         'ldap-server-definition': None,
