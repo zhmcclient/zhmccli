@@ -1,0 +1,1 @@
+Rename --password to --new-password in user create/update commands to avoid confusion with the --password parameter for the HMC in the global parameters.
