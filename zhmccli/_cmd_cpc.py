@@ -652,10 +652,6 @@ def cpc_list_firmware(cmd_ctx, cpc, **options):
               help="The path name of the directory on the FTP server with the "
               "firmware files, if the firmware is retrieved from an FTP "
               "server.")
-@click.option('--accept-firmware', '-a', type=bool, required=False,
-              default=True,
-              help="Boolean indicating to accept the previous bundle level "
-              "before installing the new level. Default: true")
 @click.option('--timeout', '-T', type=int, required=False, default=1200,
               help='Timeout (in seconds) when waiting for the SE upgrade '
               'to be complete. Default: 1200.')
