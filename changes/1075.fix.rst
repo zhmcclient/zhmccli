@@ -1,0 +1,1 @@
+Fix duplicate parameter definition for --accept-firmware in cpc upgrade command.
